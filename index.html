@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SILVER SEARCH</title>
+
+<style>
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: white;
+  text-align: center;
+}
+
+.logo {
+  width: 150px;
+  max-width: 80%;
+  height: auto;
+  display: block;
+  margin: 10px auto;
+}
+
+.search-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  max-width: 550px;
+  margin: 20px auto;
+}
+
+.search-area input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  height: 50px;
+  padding: 12px 15px;
+  border: 2px solid #2563eb;
+  border-radius: 30px;
+  font-size: 16px;
+  box-sizing: border-box;
+  margin: 0;
+  color: #333;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 6px;
+}
+
+.search-area button {
+  flex-shrink: 0;
+  margin: 0;
+  height: 45px;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+</style>
+</head>
+
+<body>
+
+<img src="https://i.ibb.co/Gv15k2sG/Silver-Search-Discover-More.png"
+alt="Silver Search Logo" class="logo">
+
+<div class="search-area">
+
+<input
+type="text"
+id="searchBox"
+placeholder="Unatafuta nini leo?"
+>
+
+<button onclick="searchWeb()">SEARCH</button>
+
+</div>
+
+<div class="other-buttons">
+
+<button onclick="searchImages()">IMAGES</button>
+
+<button onclick="searchVideos()">VIDEOS</button>
+
+<button onclick="searchNews()">NEWS</button>
+
+</div>
+
+<script>
+
+function getSearchText() {
+  return document.getElementById("searchBox").value.trim();
+}
+
+function searchWeb() {
+  let query = getSearchText();
+
+  if (query === "") {
+    alert("Tafadhali andika unachotafuta!");
+    return;
+  }
+
+  window.open("https://www.google.com/search?q=" + encodeURIComponent(query), "_blank");
+}
+
+function searchImages() {
+  let query = getSearchText();
+
+  if (query === "") {
+    alert("Tafadhali andika unachotafuta!");
+    return;
+  }
+
+  window.open("https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(query), "_blank");
+}
+
+function searchVideos() {
+  let query = getSearchText();
+
+  if (query === "") {
+    alert("Tafadhali andika unachotafuta!");
+    return;
+  }
+
+  window.open("https://www.google.com/search?tbm=vid&q=" + encodeURIComponent(query), "_blank");
+}
+
+function searchNews() {
+  let query = getSearchText();
+
+  if (query === "") {
+    alert("Tafadhali andika unachotafuta!");
+    return;
+  }
+
+  window.open("https://www.google.com/search?tbm=nws&q=" + encodeURIComponent(query), "_blank");
+}
+
+</script>
+
+</body>
+</html>
