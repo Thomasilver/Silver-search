@@ -69,6 +69,23 @@ button {
 button:hover {
   background: #1e40af;
 }
+#suggestions {
+  width: 100%;
+  max-width: 550px;
+  margin: -15px auto 15px;
+  text-align: left;
+}
+
+.suggestion-item {
+  padding: 10px 15px;
+  background: white;
+  border: 1px solid #ddd;
+  cursor: pointer;
+}
+
+.suggestion-item:hover {
+  background: #eaf1ff;
+}  
 
 </style>
 </head>
@@ -85,11 +102,13 @@ type="text"
 id="searchBox"
 placeholder="Unatafuta nini leo?"
 >
-
+  
 <button onclick="searchWeb()">SEARCH</button>
 
 </div>
-
+  
+<div id="suggestions"></div>
+  
 <div class="other-buttons">
 
 <button onclick="searchImages()">IMAGES</button>
@@ -105,7 +124,45 @@ placeholder="Unatafuta nini leo?"
 function getSearchText() {
   return document.getElementById("searchBox").value.trim();
 }
+const searchSuggestions = [
+  "PUBG Mobile",
+  "PUBG sensitivity",
+  "Google",
+  "YouTube",
+  "Facebook",
+  "WhatsApp",
+  "Instagram",
+  "TikTok",
+  "Football news",
+  "Online jobs"
+];
 
+const searchBox = document.getElementById("searchBox");
+const suggestionsBox = document.getElementById("suggestions");
+
+searchBox.addEventListener("input", function() {
+  let text = searchBox.value.toLowerCase().trim();
+  suggestionsBox.innerHTML = "";
+
+  if (text === "") return;
+
+  let matches = searchSuggestions.filter(item =>
+    item.toLowerCase().includes(text)
+  );
+
+  matches.forEach(item => {
+    let option = document.createElement("div");
+    option.className = "suggestion-item";
+    option.textContent = item;
+
+    option.onclick = function() {
+      searchBox.value = item;
+      suggestionsBox.innerHTML = "";
+    };
+
+    suggestionsBox.appendChild(option);
+  });
+});
 function searchWeb() {
   let query = getSearchText();
 
