@@ -149,11 +149,12 @@ function searchNews() {
 
   window.open("https://www.google.com/search?tbm=nws&q=" + encodeURIComponent(query), "_blank");
 }
+  
 document.getElementById("searchBox").addEventListener("keypress", function(event) {
   if (event.key === "Enter") {
     searchWeb();
   }
 });
 </script>
-/</body>
+</body>
 </html>
