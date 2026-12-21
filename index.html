@@ -120,52 +120,62 @@ placeholder="Unatafuta nini leo?"
 </div>
 
 <script>
-
+  
 function getSearchText() {
   return document.getElementById("searchBox").value.trim();
 }
+
 const searchBox = document.getElementById("searchBox");
 const suggestionsBox = document.getElementById("suggestions");
 
 let suggestionTimer;
+let suggestionScript;
+
+function googleSuggestionsCallback(data) {
+  suggestionsBox.innerHTML = "";
+
+  if (!data || !data[1]) return;
+
+  data[1].slice(0, 8).forEach(function(item) {
+    let option = document.createElement("div");
+
+    option.className = "suggestion-item";
+    option.textContent = item;
+
+    option.onclick = function() {
+      searchBox.value = item;
+      suggestionsBox.innerHTML = "";
+      searchWeb();
+    };
+
+    suggestionsBox.appendChild(option);
+  });
+}
 
 searchBox.addEventListener("input", function() {
   clearTimeout(suggestionTimer);
+  suggestionsBox.innerHTML = "";
+
+  if (suggestionScript) {
+    suggestionScript.remove();
+  }
 
   let query = searchBox.value.trim();
-  suggestionsBox.innerHTML = "";
 
   if (query.length < 2) return;
 
-  suggestionTimer = setTimeout(async function() {
-    try {
-      let url = "https://suggestqueries.google.com/complete/search?client=firefox&q=" + encodeURIComponent(query);
+  suggestionTimer = setTimeout(function() {
+    suggestionScript = document.createElement("script");
 
-      let response = await fetch(url);
-      let data = await response.json();
+    suggestionScript.src =
+      "https://suggestqueries.google.com/complete/search?client=chrome&hl=sw&gl=tz&q="
+      + encodeURIComponent(query)
+      + "&callback=googleSuggestionsCallback";
 
-      suggestionsBox.innerHTML = "";
-
-      data[1].slice(0, 8).forEach(function(item) {
-        let option = document.createElement("div");
-
-        option.className = "suggestion-item";
-        option.textContent = item;
-
-        option.onclick = function() {
-          searchBox.value = item;
-          suggestionsBox.innerHTML = "";
-          searchWeb();
-        };
-
-        suggestionsBox.appendChild(option);
-      });
-
-    } catch (error) {
-      console.log("Suggestions hazijapatikana", error);
-    }
+    document.body.appendChild(suggestionScript);
   }, 300);
-});  
+});
+
 function searchWeb() {
   let query = getSearchText();
 
@@ -209,12 +219,13 @@ function searchNews() {
 
   window.open("https://www.google.com/search?tbm=nws&q=" + encodeURIComponent(query), "_blank");
 }
-  
-document.getElementById("searchBox").addEventListener("keypress", function(event) {
+
+searchBox.addEventListener("keypress", function(event) {
   if (event.key === "Enter") {
     searchWeb();
   }
 });
+
 </script>
 </body>
 </html>
