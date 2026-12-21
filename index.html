@@ -124,45 +124,48 @@ placeholder="Unatafuta nini leo?"
 function getSearchText() {
   return document.getElementById("searchBox").value.trim();
 }
-const searchSuggestions = [
-  "PUBG Mobile",
-  "PUBG sensitivity",
-  "Google",
-  "YouTube",
-  "Facebook",
-  "WhatsApp",
-  "Instagram",
-  "TikTok",
-  "Football news",
-  "Online jobs"
-];
-
 const searchBox = document.getElementById("searchBox");
 const suggestionsBox = document.getElementById("suggestions");
 
+let suggestionTimer;
+
 searchBox.addEventListener("input", function() {
-  let text = searchBox.value.toLowerCase().trim();
+  clearTimeout(suggestionTimer);
+
+  let query = searchBox.value.trim();
   suggestionsBox.innerHTML = "";
 
-  if (text === "") return;
+  if (query.length < 2) return;
 
-  let matches = searchSuggestions.filter(item =>
-    item.toLowerCase().includes(text)
-  );
+  suggestionTimer = setTimeout(async function() {
+    try {
+      let url = "https://suggestqueries.google.com/complete/search?client=firefox&q=" + encodeURIComponent(query);
 
-  matches.forEach(item => {
-    let option = document.createElement("div");
-    option.className = "suggestion-item";
-    option.textContent = item;
+      let response = await fetch(url);
+      let data = await response.json();
 
-    option.onclick = function() {
-      searchBox.value = item;
       suggestionsBox.innerHTML = "";
-    };
 
-    suggestionsBox.appendChild(option);
-  });
-});
+      data[1].slice(0, 8).forEach(function(item) {
+        let option = document.createElement("div");
+
+        option.className = "suggestion-item";
+        option.textContent = item;
+
+        option.onclick = function() {
+          searchBox.value = item;
+          suggestionsBox.innerHTML = "";
+          searchWeb();
+        };
+
+        suggestionsBox.appendChild(option);
+      });
+
+    } catch (error) {
+      console.log("Suggestions hazijapatikana", error);
+    }
+  }, 300);
+});  
 function searchWeb() {
   let query = getSearchText();
 
